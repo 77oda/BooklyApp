@@ -26,11 +26,10 @@ class ServerFailure extends Failure {
       case DioErrorType.cancel:
         return ServerFailure('Request to ApiServer was cancel');
 
-      case DioErrorType.badResponse:
-        if (dioError.message!.contains('SocketException')) {
+      case DioErrorType.connectionError:
+        // if (dioError.message!.contains('SocketException'))
           return ServerFailure('No Internet Connection');
-        }
-        return ServerFailure('Unexpected Error, Please try again!');
+
       default:
         return ServerFailure('Opps There was an Error, Please try again');
     }
